@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titel der Webseite!</title>
+
+    <!-- Gespeichertes Design (hell/dunkel) sofort setzen, damit die Seite nicht kurz aufblitzt -->
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem("theme"); } catch (e) {}
+            if (!theme) {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <!-- Das komplette Design steht direkt hier, damit keine andere Datei nötig ist -->
+    <style>
+        /* ---------- Farben ---------- */
+        /* Hell = Standard, Dunkel = wenn data-theme="dark" gesetzt ist */
+        :root {
+            --hintergrund: #ffffff;
+            --text: #111111;
+            --rahmen: #111111;
+            --kasten: #e6e6e6;
+        }
+        [data-theme="dark"] {
+            --hintergrund: #2b2b2b;
+            --text: #ffffff;
+            --rahmen: #ffffff;
+            --kasten: #3a3a3a;
+        }
+
+        /* ---------- Grundlayout ---------- */
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--hintergrund);
+            color: var(--text);
+        }
+
+        /* Der große Rahmen um alles (wie in der Skizze) */
+        .seite {
+            position: relative;      /* nötig, damit das Wappen in der Ecke sitzt */
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 2px solid var(--rahmen);
+        }
+
+        /* ---------- Oben: Knopf links, Zeit in der Mitte ---------- */
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            min-height: 80px;
+        }
+        .uhr {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+        }
+        .datum {
+            font-size: 0.9em;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        /* Wappen: fest in der oberen rechten Ecke des Rahmens */
+        .wappen {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            height: 80px;
+            width: auto;
+        }
+        /* Das Wappen ist schwarz -> im Dunkelmodus weiß einfärben */
+        [data-theme="dark"] .wappen {
+            filter: invert(1);
+        }
+
+        /* ---------- Hell/Dunkel-Knopf ---------- */
+        #theme-knopf {
+            justify-self: start;
+            padding: 8px 16px;
+            font-size: 1em;
+            cursor: pointer;
+            color: var(--text);
+            background: transparent;
+            border: 2px solid var(--rahmen);
+            border-radius: 999px;
+        }
+        #theme-knopf:hover {
+            background: var(--kasten);
+        }
+
+        /* ---------- Mitte: leerer Kasten für den Zeitraffer ---------- */
+        .zeitraffer {
+            max-width: 700px;
+            margin: 30px auto;
+            aspect-ratio: 16 / 9;
+            background-color: var(--kasten);
+            border: 2px solid var(--rahmen);
+        }
+
+        /* ---------- Unten: Reihe mit 4 leeren Kästen ---------- */
+        .bilder h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.2em;
+        }
+        .bilder-reihe {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .kasten {
+            aspect-ratio: 4 / 3;
+            background-color: var(--kasten);
+            border: 2px solid var(--rahmen);
+            border-radius: 8px;
+        }
+
+        /* ---------- Handy-Ansicht ---------- */
+        @media (max-width: 700px) {
+            .wappen {
+                height: 50px;
+            }
+            .uhr {
+                font-size: 1.4em;
+            }
+            .bilder-reihe {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="seite">
+
+        <!-- Wappen in der oberen rechten Ecke -->
+        <img src="wappen-ei.svg" alt="Wappen" class="wappen">
+
+        <!-- Oben: Hell/Dunkel-Knopf links, Zeit in der Mitte -->
+        <header>
+            <button id="theme-knopf" type="button" title="Hell/Dunkel umschalten">🌙 Dunkel</button>
+
+            <div class="zeit">
+                <div id="uhr" class="uhr">--:--:--</div>
+                <div id="datum" class="datum"></div>
+            </div>
+
+            <div></div>
+        </header>
+
+        <main>
+            <!-- Mitte: leerer Kasten für den Zeitraffer -->
+            <section class="zeitraffer" aria-label="Zeitraffer"></section>
+
+            <!-- Unten: die letzten Bilder (aktuell nur leere Kästen) -->
+            <section class="bilder">
+                <h2>Bilder</h2>
+                <div class="bilder-reihe">
+                    <!-- Später ein Kasten durch ein echtes Bild ersetzen, z.B. <img src="bilder/aktuell.jpg" alt="Letztes Bild"> -->
+                    <div class="kasten" aria-label="Letztes Bild"></div>
+                    <div class="kasten" aria-label="Vorletztes Bild"></div>
+                    <div class="kasten"></div>
+                    <div class="kasten"></div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script>
+        // ---------- Hell/Dunkel umschalten ----------
+        var knopf = document.getElementById("theme-knopf");
+
+        function knopfTextSetzen() {
+            var theme = document.documentElement.getAttribute("data-theme");
+            knopf.textContent = theme === "dark" ? "☀️ Hell" : "🌙 Dunkel";
+        }
+
+        knopf.addEventListener("click", function () {
+            var aktuell = document.documentElement.getAttribute("data-theme");
+            var neu = aktuell === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", neu);
+            try { localStorage.setItem("theme", neu); } catch (e) {}
+            knopfTextSetzen();
+        });
+        knopfTextSetzen();
+
+        // ---------- Uhrzeit oben in der Mitte ----------
+        var uhr = document.getElementById("uhr");
+        var datum = document.getElementById("datum");
+
+        function zeitAktualisieren() {
+            var jetzt = new Date();
+            uhr.textContent = jetzt.toLocaleTimeString("de-DE");
+            datum.textContent = jetzt.toLocaleDateString("de-DE", {
+                weekday: "long", day: "2-digit", month: "long", year: "numeric"
+            });
+        }
+        zeitAktualisieren();
+        setInterval(zeitAktualisieren, 1000);
+    </script>
+</body>
+</html>

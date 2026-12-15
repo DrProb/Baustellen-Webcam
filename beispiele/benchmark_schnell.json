@@ -1,0 +1,28 @@
+{
+  "_kommentar": "Schneller erster Vergleich: kleines Modell mit/ohne Kacheln und YOLO26 als Kandidat.",
+  "defaults": {
+    "imgsz": 640,
+    "tile_imgsz": 640,
+    "conf": 0.2,
+    "tile_overlap": 0.2,
+    "grow": 8,
+    "box": false
+  },
+  "configs": [
+    {
+      "name": "11n_ohne_kacheln",
+      "model": "yolo11n-seg.pt",
+      "tiles": "1x1"
+    },
+    {
+      "name": "11n_3x2",
+      "model": "yolo11n-seg.pt",
+      "tiles": "3x2"
+    },
+    {
+      "name": "26n_3x2",
+      "model": "yolo26n-seg.pt",
+      "tiles": "3x2"
+    }
+  ]
+}

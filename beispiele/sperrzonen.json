@@ -1,0 +1,47 @@
+{
+  "_hinweis": "Pixelkoordinaten im Kamerabild (image_size). 'visible': NUR diese Fläche bleibt sichtbar (die Baustelle) – alles außerhalb wird geschwärzt. 'black': diese Flächen werden immer geschwärzt (z. B. Gehweg, Fenster eines Nachbarhauses). Koordinaten an einem echten Testbild einzeichnen und das Ergebnis prüfen! Die Werte hier sind nur ein Beispiel.",
+  "image_size": [
+    1280,
+    720
+  ],
+  "visible": [
+    [
+      [
+        0,
+        180
+      ],
+      [
+        1280,
+        140
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        0,
+        720
+      ]
+    ]
+  ],
+  "black": [
+    [
+      [
+        1100,
+        140
+      ],
+      [
+        1280,
+        140
+      ],
+      [
+        1280,
+        330
+      ],
+      [
+        1100,
+        330
+      ]
+    ]
+  ]
+}

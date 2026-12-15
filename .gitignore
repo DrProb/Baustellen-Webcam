@@ -1,0 +1,26 @@
+# ------------------------------------------------------------------
+# DATENSCHUTZ: Fotos mit (möglicherweise) erkennbaren Personen gehören
+# NIE ins Repository – weder Testbilder noch Ergebnisbilder.
+# ------------------------------------------------------------------
+testbilder/
+anonymisiert/
+demo_ausgabe/
+benchmark_ergebnisse/**/bilder/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+# labelme speichert ohne --nodata das komplette Foto in der JSON-Datei –
+# solche Annotationen ebenfalls nicht einchecken (vorher mit --nodata neu speichern).
+
+# Modelle (groß, werden beim ersten Start automatisch geladen)
+*.pt
+*_ncnn_model/
+*.onnx
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/

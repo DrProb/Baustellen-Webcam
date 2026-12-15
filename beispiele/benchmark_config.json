@@ -1,0 +1,83 @@
+{
+  "_kommentar": "Vollständiger Konfigurationsvergleich. Schlüssel mit _ sind Kommentare. Werte, die in einer Konfiguration fehlen, kommen aus 'defaults' bzw. aus den Programm-Standardwerten. Achtung: Auf dem Raspberry Pi 4 kann dieser Vergleich mehrere Stunden dauern – zuerst benchmark_schnell.json verwenden.",
+  "defaults": {
+    "imgsz": 640,
+    "tile_imgsz": 640,
+    "conf": 0.2,
+    "tile_overlap": 0.2,
+    "grow": 8,
+    "box": false
+  },
+  "configs": [
+    {
+      "name": "11n_ohne_kacheln",
+      "model": "yolo11n-seg.pt",
+      "tiles": "1x1"
+    },
+    {
+      "name": "11n_2x2",
+      "model": "yolo11n-seg.pt",
+      "tiles": "2x2"
+    },
+    {
+      "name": "11n_3x2",
+      "model": "yolo11n-seg.pt",
+      "tiles": "3x2"
+    },
+    {
+      "name": "11n_3x3",
+      "model": "yolo11n-seg.pt",
+      "tiles": "3x3"
+    },
+    {
+      "name": "11n_3x2_conf010",
+      "model": "yolo11n-seg.pt",
+      "tiles": "3x2",
+      "conf": 0.1
+    },
+    {
+      "name": "11n_3x2_conf030",
+      "model": "yolo11n-seg.pt",
+      "tiles": "3x2",
+      "conf": 0.3
+    },
+    {
+      "name": "11n_3x2_kachel960",
+      "model": "yolo11n-seg.pt",
+      "tiles": "3x2",
+      "tile_imgsz": 960
+    },
+    {
+      "name": "11n_ganzbild1280",
+      "model": "yolo11n-seg.pt",
+      "tiles": "1x1",
+      "imgsz": 1280
+    },
+    {
+      "name": "11s_ohne_kacheln",
+      "model": "yolo11s-seg.pt",
+      "tiles": "1x1"
+    },
+    {
+      "name": "11s_3x2",
+      "model": "yolo11s-seg.pt",
+      "tiles": "3x2"
+    },
+    {
+      "name": "26n_ohne_kacheln",
+      "model": "yolo26n-seg.pt",
+      "tiles": "1x1"
+    },
+    {
+      "name": "26n_3x2",
+      "model": "yolo26n-seg.pt",
+      "tiles": "3x2"
+    },
+    {
+      "name": "11n_3x2_box",
+      "model": "yolo11n-seg.pt",
+      "tiles": "3x2",
+      "box": true
+    }
+  ]
+}

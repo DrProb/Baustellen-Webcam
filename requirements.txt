@@ -1,0 +1,6 @@
+# Baustellen-Webcam – Anonymisierung (Team B)
+# Raspberry Pi 4 mit 64-Bit-Raspberry-Pi-OS oder ein PC; Python 3.9 oder neuer.
+# ultralytics installiert automatisch auch PyTorch (CPU), torchvision, OpenCV und NumPy.
+ultralytics>=8.4.0      # 8.4.0 = erste Version mit YOLO26; YOLO11 läuft ebenfalls
+opencv-python>=4.8
+numpy>=1.23

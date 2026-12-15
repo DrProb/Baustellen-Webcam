@@ -1,0 +1,1 @@
+hier liegen die Skripte für die Prozesse auf dem Server - alles, was die Website angeht, liegt im anderen Ordner "website/"!
